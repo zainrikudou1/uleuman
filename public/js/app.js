@@ -183,8 +183,16 @@
     }
 
     /* Page 1: Cover */
-    if ($('cover-couple')) $('cover-couple').textContent = cfg.groom.fullName + ' & ' + cfg.bride.fullName;
-    if ($('cover-arabic')) $('cover-arabic').textContent = cfg.groom.arabicName + '  &  ' + cfg.bride.arabicName;
+    var gFull = (cfg.groom && cfg.groom.fullName || '').trim();
+    var bFull = (cfg.bride && cfg.bride.fullName || '').trim();
+    var gAr = (cfg.groom && cfg.groom.arabicName || '').trim();
+    var bAr = (cfg.bride && cfg.bride.arabicName || '').trim();
+    if ($('cover-couple')) $('cover-couple').textContent = [gFull, bFull].filter(Boolean).join(' & ');
+    if ($('cover-arabic')) {
+      var arPair = [gAr, bAr].filter(Boolean).join(' & ');
+      $('cover-arabic').textContent = arPair;
+      $('cover-arabic').style.display = arPair ? '' : 'none';
+    }
     if ($('cover-date')) $('cover-date').textContent = cfg.dateLabel;
     if ($('site-copyright')) {
       var cr = typeof cfg.copyrightText === 'string' ? cfg.copyrightText.trim() : '© 2026 Saepudin Hidayatullah & Khodijah';
@@ -218,8 +226,9 @@
 
     /* Page 4: Groom */
     if ($('groom-name')) {
-      $('groom-name').textContent = cfg.groom.fullName.toUpperCase();
-      $('groom-arabic').textContent = cfg.groom.arabicName;
+      $('groom-name').textContent = (cfg.groom.fullName || '').toUpperCase();
+      $('groom-arabic').textContent = cfg.groom.arabicName || '';
+      $('groom-arabic').style.display = (cfg.groom.arabicName || '').trim() ? '' : 'none';
       $('groom-nick').textContent = '(' + cfg.groom.nickname + ')';
       $('groom-parents').textContent = cfg.groom.parents;
       renderPortrait($('groom-portrait'), cfg.media && cfg.media.groomPhoto, 'S', cfg.groom.nickname, '/assets/groom-cartoon.jpg');
@@ -227,8 +236,9 @@
 
     /* Page 5: Bride */
     if ($('bride-name')) {
-      $('bride-name').textContent = cfg.bride.fullName.toUpperCase();
-      $('bride-arabic').textContent = cfg.bride.arabicName;
+      $('bride-name').textContent = (cfg.bride.fullName || '').toUpperCase();
+      $('bride-arabic').textContent = cfg.bride.arabicName || '';
+      $('bride-arabic').style.display = (cfg.bride.arabicName || '').trim() ? '' : 'none';
       $('bride-nick').textContent = '(' + cfg.bride.nickname + ')';
       $('bride-parents').textContent = cfg.bride.parents;
       renderPortrait($('bride-portrait'), cfg.media && cfg.media.bridePhoto, 'K', cfg.bride.nickname, '/assets/bride-cartoon.jpg');
@@ -339,8 +349,10 @@
       if ($('closing-salam') && cfg.closing.salam) $('closing-salam').textContent = cfg.closing.salam;
     }
     if ($('closing-family')) {
-      $('closing-family').textContent = (cfg.closing && cfg.closing.family) || (cfg.groom.fullName + ' & ' + cfg.bride.fullName + '.');
+      var famDefault = [gFull, bFull].filter(Boolean).join(' & ');
+      $('closing-family').textContent = (cfg.closing && cfg.closing.family) || (famDefault ? famDefault + '.' : '');
     }
+    applyLayoutConfig();
   }
 
 
@@ -399,7 +411,10 @@
 
     /* Arabic RTL Mode for all text */
     if ($('cover-badge')) $('cover-badge').textContent = 'دعوة حفل الزفاف المبارك';
-    if ($('cover-couple')) $('cover-couple').textContent = cfg.groom.arabicName + ' و ' + cfg.bride.arabicName;
+    var gArMode = (cfg.groom && (cfg.groom.arabicName || cfg.groom.fullName) || '').trim();
+    var bArMode = (cfg.bride && (cfg.bride.arabicName || cfg.bride.fullName) || '').trim();
+    if ($('cover-couple')) $('cover-couple').textContent = [gArMode, bArMode].filter(Boolean).join(' و ');
+    if ($('cover-arabic')) $('cover-arabic').style.display = 'none';
     if ($('cover-date')) $('cover-date').textContent = 'الخميس، ٣١ ديسمبر ٢٠٢٦';
     if ($('cover-guest-label')) $('cover-guest-label').textContent = 'إلى حضرة المكرم';
     if ($('btn-open-invitation')) $('btn-open-invitation').textContent = 'افتح الدعوة';
@@ -421,13 +436,15 @@
     }
 
     if ($('groom-eyebrow')) $('groom-eyebrow').textContent = 'العريس';
-    if ($('groom-name')) $('groom-name').textContent = cfg.groom.arabicName;
+    if ($('groom-name')) $('groom-name').textContent = gArMode;
+    if ($('groom-arabic')) $('groom-arabic').style.display = 'none';
     if ($('groom-nick')) $('groom-nick').textContent = '(أودين)';
     if ($('groom-son-label')) $('groom-son-label').textContent = 'نجل';
     if ($('groom-parents')) $('groom-parents').textContent = 'نجل السيد المرحوم تاتانغ صوليحين والسيدة ستي جوجة.';
 
     if ($('bride-eyebrow')) $('bride-eyebrow').textContent = 'العروس';
-    if ($('bride-name')) $('bride-name').textContent = cfg.bride.arabicName;
+    if ($('bride-name')) $('bride-name').textContent = bArMode;
+    if ($('bride-arabic')) $('bride-arabic').style.display = 'none';
     if ($('bride-nick')) $('bride-nick').textContent = '(ديجه)';
     if ($('bride-daughter-label')) $('bride-daughter-label').textContent = 'كريمة';
     if ($('bride-parents')) $('bride-parents').textContent = 'كريمة السيد محمد جنيدي والسيدة إيماس روحيبة.';
@@ -477,7 +494,7 @@
     if ($('closing-text')) $('closing-text').textContent = 'لا نرجو منكم سوى الدعاء الصالح والبركة، نسأل الله أن يجمع بينهما في خير، وجزاكم الله خير الجزاء على حضوركم ومودتكم.';
     if ($('closing-salam')) $('closing-salam').textContent = 'وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ';
     if ($('closing-family-prefix')) $('closing-family-prefix').textContent = 'العائلة الكريمة:';
-    if ($('closing-family')) $('closing-family').textContent = cfg.groom.arabicName + ' و ' + cfg.bride.arabicName;
+    if ($('closing-family')) $('closing-family').textContent = [gArMode, bArMode].filter(Boolean).join(' و ');
 
     if ($('btn-cover')) $('btn-cover').textContent = 'الغلاف';
     if ($('btn-prev')) $('btn-prev').textContent = '‹ السابق';
@@ -854,6 +871,91 @@
     });
   }
 
+
+  function applyLayoutConfig() {
+    var pagesCfg = (cfg.layout && cfg.layout.pages) || {};
+    document.querySelectorAll('.binder-page').forEach(function (sec) {
+      var pKey = sec.getAttribute('data-page') || sec.getAttribute('data-page-key');
+      var frame = sec.querySelector('.page-frame');
+      if (!frame || !pKey) return;
+      var pCfg = pagesCfg[pKey] || {};
+      if (pCfg.justify) frame.style.justifyContent = pCfg.justify;
+      else frame.style.justifyContent = '';
+      var items = pCfg.items || {};
+      frame.querySelectorAll('[data-layout-id]').forEach(function (el) {
+        var lid = el.getAttribute('data-layout-id');
+        var st = items[lid] || {};
+        el.style.order = (typeof st.order === 'number') ? String(st.order) : '';
+        el.style.display = (st.visible === false) ? 'none' : '';
+        var x = Number(st.x) || 0;
+        var y = Number(st.y) || 0;
+        var sc = (typeof st.scale === 'number' && st.scale > 0) ? (st.scale / 100) : 1;
+        if (x !== 0 || y !== 0 || sc !== 1) {
+          el.style.transform = 'translate(' + x + 'px, ' + y + 'px) scale(' + sc + ')';
+        } else {
+          el.style.transform = '';
+        }
+        el.style.textAlign = st.align || '';
+      });
+    });
+  }
+
+  function isPreviewMode() {
+    try { return new URLSearchParams(window.location.search).get('preview') === '1'; }
+    catch (e) { return false; }
+  }
+
+  function initPreviewBridge() {
+    if (!isPreviewMode()) return;
+    document.body.classList.add('layout-preview-mode');
+    document.querySelectorAll('[data-layout-id]').forEach(function (el) {
+      ['mousedown', 'touchstart', 'pointerdown'].forEach(function (evt) {
+        el.addEventListener(evt, function (e) { e.stopPropagation(); }, { passive: true });
+      });
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        document.querySelectorAll('.layout-selected-preview').forEach(function (x) {
+          x.classList.remove('layout-selected-preview');
+        });
+        el.classList.add('layout-selected-preview');
+        var sec = el.closest('.binder-page');
+        var pageKey = sec ? (sec.getAttribute('data-page') || sec.getAttribute('data-page-key')) : '1';
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({
+            type: 'ADMIN_PREVIEW_SELECT',
+            pageKey: pageKey,
+            layoutId: el.getAttribute('data-layout-id')
+          }, '*');
+        }
+      });
+    });
+
+    window.addEventListener('message', function (ev) {
+      if (!ev.data || ev.data.type !== 'ADMIN_PREVIEW_SYNC') return;
+      if (ev.data.config) {
+        cfg = Object.assign({}, cfg, ev.data.config);
+        populateData();
+        if (currentLang === 'ar') applyLanguageMode('ar');
+        applyLayoutConfig();
+      }
+      if (ev.data.focusPage && pageCtrl) {
+        var pages = Array.prototype.slice.call(document.querySelectorAll('#binder-viewport .binder-page'));
+        var idx = pages.findIndex(function (pg) {
+          return (pg.getAttribute('data-page') || pg.getAttribute('data-page-key')) === String(ev.data.focusPage);
+        });
+        if (idx >= 0) pageCtrl.goToPage(idx, 'manual');
+      }
+      document.querySelectorAll('.layout-selected-preview').forEach(function (x) {
+        x.classList.remove('layout-selected-preview');
+      });
+      if (ev.data.selectedElementId) {
+        var target = document.querySelector('[data-layout-id="' + ev.data.selectedElementId + '"]');
+        if (target) target.classList.add('layout-selected-preview');
+      }
+    });
+  }
+
   function init() {
     fetch('/api/invitation')
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -866,6 +968,7 @@
       .catch(function () {})
       .finally(function () {
         initBinder();
+        initPreviewBridge();
         loadWishes();
       });
   }

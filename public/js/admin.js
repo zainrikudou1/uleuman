@@ -48,6 +48,246 @@
     return cfg.pageOrder.map(function (k) { return baseMap[k]; });
   }
 
+
+  var PAGE_ELEMENTS_META = {
+    '1': [
+      { id: 'cover-badge', label: 'Label Atas (The Wedding Invitation)' },
+      { id: 'cover-arch', label: 'Kaligrafi & Kubah Emas' },
+      { id: 'cover-names', label: 'Nama Mempelai (Cover)' },
+      { id: 'cover-divider', label: 'Garis Pemisah Emas' },
+      { id: 'cover-date', label: 'Tanggal Acara (Cover)', path: 'dateLabel' },
+      { id: 'cover-countdown', label: 'Hitung Mundur (Countdown)' },
+      { id: 'cover-guest', label: 'Kotak Nama Tamu' },
+      { id: 'cover-cta', label: 'Tombol Buka Undangan' }
+    ],
+    '2': [
+      { id: 'opening-eyebrow', label: 'Label Mukadimah' },
+      { id: 'opening-bismillah', label: 'Kaligrafi Bismillah' },
+      { id: 'opening-divider', label: 'Garis Pemisah' },
+      { id: 'opening-salam', label: 'Salam Pembuka', path: 'opening.salam' },
+      { id: 'opening-p1', label: 'Paragraf 1 Pembukaan', path: 'opening.paragraph1' },
+      { id: 'opening-p2', label: 'Paragraf 2 Pembukaan', path: 'opening.paragraph2' }
+    ],
+    '3': [
+      { id: 'hikmah-eyebrow', label: 'Label Catatan Hikmah' },
+      { id: 'hikmah-title', label: 'Judul Kalam Hikmah' },
+      { id: 'hikmah-body', label: 'Isi Kalam Hikmah' }
+    ],
+    '4': [
+      { id: 'groom-eyebrow', label: 'Label Mempelai Pria' },
+      { id: 'groom-portrait', label: 'Foto / Kartun Mempelai Pria' },
+      { id: 'groom-names', label: 'Nama & Arab Mempelai Pria', path: 'groom.fullName' },
+      { id: 'groom-divider', label: 'Garis Pemisah' },
+      { id: 'groom-parents', label: 'Nama Orang Tua Pria', path: 'groom.parents' }
+    ],
+    '5': [
+      { id: 'bride-eyebrow', label: 'Label Mempelai Wanita' },
+      { id: 'bride-portrait', label: 'Foto / Kartun Mempelai Wanita' },
+      { id: 'bride-names', label: 'Nama & Arab Mempelai Wanita', path: 'bride.fullName' },
+      { id: 'bride-divider', label: 'Garis Pemisah' },
+      { id: 'bride-parents', label: 'Nama Orang Tua Wanita', path: 'bride.parents' }
+    ],
+    '6': [
+      { id: 'resepsi-eyebrow', label: 'Label Acara Pertama' },
+      { id: 'resepsi-title', label: 'Judul Resepsi' },
+      { id: 'resepsi-card', label: 'Kartu Jadwal Resepsi' },
+      { id: 'resepsi-countdown', label: 'Hitung Mundur Resepsi' }
+    ],
+    '7': [
+      { id: 'tablig-card', label: 'Kartu Tablig Akbar Mujarab' }
+    ],
+    'dresscode': [
+      { id: 'dc-eyebrow', label: 'Label Busana Tamu', path: 'dressCode.eyebrow' },
+      { id: 'dc-title', label: 'Judul Dress Code', path: 'dressCode.title' },
+      { id: 'dc-divider', label: 'Garis Pemisah' },
+      { id: 'dc-intro', label: 'Kata Pengantar Dress Code', path: 'dressCode.intro' },
+      { id: 'dc-card', label: 'Kartu Warna Champagne' },
+      { id: 'dc-note', label: 'Catatan Dress Code', path: 'dressCode.note' }
+    ],
+    '8': [
+      { id: 'gallery-eyebrow', label: 'Label Scrapbook' },
+      { id: 'gallery-title', label: 'Judul Galeri Foto' },
+      { id: 'gallery-grid', label: 'Grid Foto Polaroid' }
+    ],
+    '9': [
+      { id: 'loc-card', label: 'Kartu Lokasi & QR Maps' },
+      { id: 'gift-card', label: 'Kartu Tanda Kasih & Rekening' }
+    ],
+    '10': [
+      { id: 'rsvp-eyebrow', label: 'Label Konfirmasi' },
+      { id: 'rsvp-title', label: 'Judul RSVP & Penutup' },
+      { id: 'rsvp-form', label: 'Formulir RSVP & Ucapan' },
+      { id: 'rsvp-closing', label: 'Teks Penutup & Salam', path: 'closing.salam' }
+    ]
+  };
+
+  var activeLayoutPage = '1';
+  var activeLayoutElId = 'cover-arch';
+
+  function getByPath(obj, pathStr) {
+    if (!pathStr) return '';
+    return pathStr.split('.').reduce(function (acc, k) {
+      return acc && acc[k] !== undefined ? acc[k] : '';
+    }, obj);
+  }
+
+  function setByPath(obj, pathStr, val) {
+    if (!pathStr) return;
+    var parts = pathStr.split('.');
+    var cur = obj;
+    for (var i = 0; i < parts.length - 1; i++) {
+      if (!cur[parts[i]] || typeof cur[parts[i]] !== 'object') cur[parts[i]] = {};
+      cur = cur[parts[i]];
+    }
+    cur[parts[parts.length - 1]] = val;
+  }
+
+  function ensurePageLayout(pageKey) {
+    cfg.layout = cfg.layout || {};
+    cfg.layout.pages = cfg.layout.pages || {};
+    if (!cfg.layout.pages[pageKey]) {
+      cfg.layout.pages[pageKey] = { justify: pageKey === '8' || pageKey === '9' || pageKey === '10' ? 'flex-start' : 'center', items: {} };
+    }
+    var pCfg = cfg.layout.pages[pageKey];
+    pCfg.items = pCfg.items || {};
+    var meta = PAGE_ELEMENTS_META[pageKey] || [];
+    meta.forEach(function (m, idx) {
+      if (!pCfg.items[m.id]) {
+        pCfg.items[m.id] = { order: idx + 1, x: 0, y: 0, scale: 100, align: '', visible: true };
+      } else if (typeof pCfg.items[m.id].order !== 'number') {
+        pCfg.items[m.id].order = idx + 1;
+      }
+    });
+    return pCfg;
+  }
+
+  function syncPreviewFrame() {
+    var frame = $('layout-preview-frame');
+    if (!frame || !frame.contentWindow) return;
+    frame.contentWindow.postMessage({
+      type: 'ADMIN_PREVIEW_SYNC',
+      config: cfg,
+      focusPage: activeLayoutPage,
+      selectedElementId: activeLayoutElId
+    }, '*');
+  }
+
+  function renderLayoutEditor() {
+    var pageKey = activeLayoutPage;
+    var pCfg = ensurePageLayout(pageKey);
+    var meta = PAGE_ELEMENTS_META[pageKey] || [];
+    if (meta.length && !meta.some(function (m) { return m.id === activeLayoutElId; })) {
+      activeLayoutElId = meta[0].id;
+    }
+
+    if ($('layout-page-justify')) {
+      $('layout-page-justify').value = pCfg.justify || 'center';
+    }
+
+    var ordered = meta.slice().sort(function (a, b) {
+      return (pCfg.items[a.id].order || 0) - (pCfg.items[b.id].order || 0);
+    });
+    ordered.forEach(function (m, idx) {
+      pCfg.items[m.id].order = idx + 1;
+    });
+
+    var listBox = $('layout-elements-list');
+    if (listBox) {
+      listBox.innerHTML = '';
+      ordered.forEach(function (m, pos) {
+        var st = pCfg.items[m.id];
+        var row = document.createElement('div');
+        row.className = 'check-row';
+        row.style.justifyContent = 'space-between';
+        if (m.id === activeLayoutElId) {
+          row.style.borderColor = '#C6A66B';
+          row.style.background = '#F8F4EA';
+        }
+
+        var left = document.createElement('button');
+        left.type = 'button';
+        left.style.cssText = 'border:none; background:none; text-align:left; font:inherit; font-weight:' + (m.id === activeLayoutElId ? '700' : '500') + '; cursor:pointer; flex:1; color:var(--charcoal);';
+        left.textContent = (pos + 1) + '. ' + m.label + (st.visible === false ? ' (Tersembunyi)' : '');
+        left.addEventListener('click', function () {
+          activeLayoutElId = m.id;
+          renderLayoutEditor();
+        });
+
+        var btns = document.createElement('div');
+        btns.style.cssText = 'display:flex; gap:4px;';
+
+        var visBtn = document.createElement('button');
+        visBtn.type = 'button';
+        visBtn.className = 'btn btn-outline';
+        visBtn.style.padding = '3px 7px';
+        visBtn.textContent = st.visible === false ? 'Tampil' : 'Sembunyi';
+        visBtn.addEventListener('click', function () {
+          st.visible = st.visible === false ? true : false;
+          renderLayoutEditor();
+        });
+
+        var up = document.createElement('button');
+        up.type = 'button';
+        up.className = 'btn btn-outline';
+        up.style.padding = '3px 7px';
+        up.textContent = '▲';
+        up.disabled = pos === 0;
+        up.addEventListener('click', function () {
+          var prevId = ordered[pos - 1].id;
+          var tmp = pCfg.items[prevId].order;
+          pCfg.items[prevId].order = st.order;
+          st.order = tmp;
+          renderLayoutEditor();
+        });
+
+        var down = document.createElement('button');
+        down.type = 'button';
+        down.className = 'btn btn-outline';
+        down.style.padding = '3px 7px';
+        down.textContent = '▼';
+        down.disabled = pos === ordered.length - 1;
+        down.addEventListener('click', function () {
+          var nextId = ordered[pos + 1].id;
+          var tmp = pCfg.items[nextId].order;
+          pCfg.items[nextId].order = st.order;
+          st.order = tmp;
+          renderLayoutEditor();
+        });
+
+        btns.appendChild(visBtn);
+        btns.appendChild(up);
+        btns.appendChild(down);
+        row.appendChild(left);
+        row.appendChild(btns);
+        listBox.appendChild(row);
+      });
+    }
+
+    var activeMeta = meta.find(function (m) { return m.id === activeLayoutElId; });
+    var activeState = pCfg.items[activeLayoutElId] || { x: 0, y: 0, scale: 100, align: '' };
+    if ($('layout-selected-label')) $('layout-selected-label').textContent = activeMeta ? activeMeta.label : '-';
+    if ($('layout-pos-x')) $('layout-pos-x').value = String(activeState.x || 0);
+    if ($('layout-val-x')) $('layout-val-x').textContent = String(activeState.x || 0);
+    if ($('layout-pos-y')) $('layout-pos-y').value = String(activeState.y || 0);
+    if ($('layout-val-y')) $('layout-val-y').textContent = String(activeState.y || 0);
+    if ($('layout-pos-scale')) $('layout-pos-scale').value = String(activeState.scale || 100);
+    if ($('layout-val-scale')) $('layout-val-scale').textContent = String(activeState.scale || 100);
+    if ($('layout-pos-align')) $('layout-pos-align').value = activeState.align || '';
+
+    var directWrap = $('layout-direct-text-wrap');
+    var directInput = $('layout-direct-text');
+    if (directWrap && directInput) {
+      if (activeMeta && activeMeta.path) {
+        directWrap.classList.remove('hidden');
+        directInput.value = getByPath(cfg, activeMeta.path) || '';
+      } else {
+        directWrap.classList.add('hidden');
+      }
+    }
+
+    syncPreviewFrame();
+  }
+
   function renderPageSettings() {
     var grid = $('builtin-pages-grid');
     var items = getOrderedPageItems();
@@ -224,6 +464,7 @@
     if ($('f-portrait-mode')) $('f-portrait-mode').value = (cfg.media && cfg.media.portraitMode) || 'auto';
 
     renderPageSettings();
+    renderLayoutEditor();
   }
 
   function collectForm() {
@@ -409,6 +650,107 @@
   }
 
   function loadGuests() {
+
+    var layoutFrame = $('layout-preview-frame');
+    document.querySelectorAll('.tab-btn[data-tab="tab-layout"]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (layoutFrame && !layoutFrame.getAttribute('src')) {
+          layoutFrame.setAttribute('src', '/?preview=1');
+          layoutFrame.addEventListener('load', function () {
+            setTimeout(syncPreviewFrame, 350);
+          });
+        } else {
+          syncPreviewFrame();
+        }
+      });
+    });
+
+    if ($('layout-page-select')) {
+      $('layout-page-select').addEventListener('change', function (e) {
+        activeLayoutPage = e.target.value;
+        var meta = PAGE_ELEMENTS_META[activeLayoutPage] || [];
+        activeLayoutElId = meta.length ? meta[0].id : '';
+        renderLayoutEditor();
+      });
+    }
+
+    if ($('layout-page-justify')) {
+      $('layout-page-justify').addEventListener('change', function (e) {
+        ensurePageLayout(activeLayoutPage).justify = e.target.value;
+        syncPreviewFrame();
+      });
+    }
+
+    ['layout-pos-x', 'layout-pos-y', 'layout-pos-scale'].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        var st = ensurePageLayout(activeLayoutPage).items[activeLayoutElId];
+        if (!st) return;
+        st.x = parseInt($('layout-pos-x').value || '0', 10);
+        st.y = parseInt($('layout-pos-y').value || '0', 10);
+        st.scale = parseInt($('layout-pos-scale').value || '100', 10);
+        $('layout-val-x').textContent = String(st.x);
+        $('layout-val-y').textContent = String(st.y);
+        $('layout-val-scale').textContent = String(st.scale);
+        syncPreviewFrame();
+      });
+    });
+
+    if ($('layout-pos-align')) {
+      $('layout-pos-align').addEventListener('change', function (e) {
+        var st = ensurePageLayout(activeLayoutPage).items[activeLayoutElId];
+        if (st) st.align = e.target.value;
+        syncPreviewFrame();
+      });
+    }
+
+    if ($('layout-direct-text')) {
+      $('layout-direct-text').addEventListener('input', function (e) {
+        var meta = PAGE_ELEMENTS_META[activeLayoutPage] || [];
+        var activeMeta = meta.find(function (m) { return m.id === activeLayoutElId; });
+        if (activeMeta && activeMeta.path) {
+          setByPath(cfg, activeMeta.path, e.target.value);
+          fillForm();
+          syncPreviewFrame();
+        }
+      });
+    }
+
+    if ($('btn-reset-element')) {
+      $('btn-reset-element').addEventListener('click', function () {
+        var pCfg = ensurePageLayout(activeLayoutPage);
+        var st = pCfg.items[activeLayoutElId];
+        if (st) { st.x = 0; st.y = 0; st.scale = 100; st.align = ''; st.visible = true; }
+        renderLayoutEditor();
+      });
+    }
+
+    if ($('btn-reset-page-layout')) {
+      $('btn-reset-page-layout').addEventListener('click', function () {
+        if (cfg.layout && cfg.layout.pages) delete cfg.layout.pages[activeLayoutPage];
+        renderLayoutEditor();
+      });
+    }
+
+    if ($('btn-save-layout')) {
+      $('btn-save-layout').addEventListener('click', function () {
+        pushConfig('layout-status', 'Posisi & pengaturan halaman berhasil disimpan ke D1.');
+      });
+    }
+
+    window.addEventListener('message', function (ev) {
+      if (!ev.data || ev.data.type !== 'ADMIN_PREVIEW_SELECT') return;
+      if (ev.data.pageKey && $('layout-page-select')) {
+        activeLayoutPage = String(ev.data.pageKey);
+        $('layout-page-select').value = activeLayoutPage;
+      }
+      if (ev.data.layoutId) {
+        activeLayoutElId = ev.data.layoutId;
+      }
+      renderLayoutEditor();
+    });
+
     fetch('/api/admin/guests').then(function (r) { return r.json(); }).then(function (d) {
       var tb = $('guests-tbody');
       if (!tb || !d || !d.items) return;
@@ -600,6 +942,107 @@
         $('g-phone').value = '';
         loadGuests();
       });
+    });
+
+
+    var layoutFrame = $('layout-preview-frame');
+    document.querySelectorAll('.tab-btn[data-tab="tab-layout"]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (layoutFrame && !layoutFrame.getAttribute('src')) {
+          layoutFrame.setAttribute('src', '/?preview=1');
+          layoutFrame.addEventListener('load', function () {
+            setTimeout(syncPreviewFrame, 350);
+          });
+        } else {
+          syncPreviewFrame();
+        }
+      });
+    });
+
+    if ($('layout-page-select')) {
+      $('layout-page-select').addEventListener('change', function (e) {
+        activeLayoutPage = e.target.value;
+        var meta = PAGE_ELEMENTS_META[activeLayoutPage] || [];
+        activeLayoutElId = meta.length ? meta[0].id : '';
+        renderLayoutEditor();
+      });
+    }
+
+    if ($('layout-page-justify')) {
+      $('layout-page-justify').addEventListener('change', function (e) {
+        ensurePageLayout(activeLayoutPage).justify = e.target.value;
+        syncPreviewFrame();
+      });
+    }
+
+    ['layout-pos-x', 'layout-pos-y', 'layout-pos-scale'].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        var st = ensurePageLayout(activeLayoutPage).items[activeLayoutElId];
+        if (!st) return;
+        st.x = parseInt($('layout-pos-x').value || '0', 10);
+        st.y = parseInt($('layout-pos-y').value || '0', 10);
+        st.scale = parseInt($('layout-pos-scale').value || '100', 10);
+        $('layout-val-x').textContent = String(st.x);
+        $('layout-val-y').textContent = String(st.y);
+        $('layout-val-scale').textContent = String(st.scale);
+        syncPreviewFrame();
+      });
+    });
+
+    if ($('layout-pos-align')) {
+      $('layout-pos-align').addEventListener('change', function (e) {
+        var st = ensurePageLayout(activeLayoutPage).items[activeLayoutElId];
+        if (st) st.align = e.target.value;
+        syncPreviewFrame();
+      });
+    }
+
+    if ($('layout-direct-text')) {
+      $('layout-direct-text').addEventListener('input', function (e) {
+        var meta = PAGE_ELEMENTS_META[activeLayoutPage] || [];
+        var activeMeta = meta.find(function (m) { return m.id === activeLayoutElId; });
+        if (activeMeta && activeMeta.path) {
+          setByPath(cfg, activeMeta.path, e.target.value);
+          fillForm();
+          syncPreviewFrame();
+        }
+      });
+    }
+
+    if ($('btn-reset-element')) {
+      $('btn-reset-element').addEventListener('click', function () {
+        var pCfg = ensurePageLayout(activeLayoutPage);
+        var st = pCfg.items[activeLayoutElId];
+        if (st) { st.x = 0; st.y = 0; st.scale = 100; st.align = ''; st.visible = true; }
+        renderLayoutEditor();
+      });
+    }
+
+    if ($('btn-reset-page-layout')) {
+      $('btn-reset-page-layout').addEventListener('click', function () {
+        if (cfg.layout && cfg.layout.pages) delete cfg.layout.pages[activeLayoutPage];
+        renderLayoutEditor();
+      });
+    }
+
+    if ($('btn-save-layout')) {
+      $('btn-save-layout').addEventListener('click', function () {
+        pushConfig('layout-status', 'Posisi & pengaturan halaman berhasil disimpan ke D1.');
+      });
+    }
+
+    window.addEventListener('message', function (ev) {
+      if (!ev.data || ev.data.type !== 'ADMIN_PREVIEW_SELECT') return;
+      if (ev.data.pageKey && $('layout-page-select')) {
+        activeLayoutPage = String(ev.data.pageKey);
+        $('layout-page-select').value = activeLayoutPage;
+      }
+      if (ev.data.layoutId) {
+        activeLayoutElId = ev.data.layoutId;
+      }
+      renderLayoutEditor();
     });
 
     fetch('/api/admin/guests').then(function (r) {
