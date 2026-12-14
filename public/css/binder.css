@@ -1044,3 +1044,25 @@ body::before {
   unicode-bidi: embed;
   display: inline-block;
 }
+
+.layout-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+body.layout-preview-mode [data-layout-id] {
+  cursor: pointer;
+  transition: outline 0.15s ease, background-color 0.15s ease;
+  border-radius: 6px;
+}
+
+body.layout-preview-mode [data-layout-id]:hover {
+  outline: 1.5px dashed rgba(198, 166, 107, 0.75);
+}
+
+body.layout-preview-mode [data-layout-id].layout-selected-preview {
+  outline: 2px solid #C6A66B;
+  background-color: rgba(198, 166, 107, 0.12);
+}
