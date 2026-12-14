@@ -11,6 +11,7 @@
     { num: 5, label: 'Halaman 5 — Mempelai Wanita' },
     { num: 6, label: 'Halaman 6 — Resepsi Pernikahan' },
     { num: 7, label: 'Halaman 7 — Tablig Akbar Mujarab' },
+    { num: 'dresscode', label: 'Halaman Dress Code — Busana Tamu' },
     { num: 8, label: 'Halaman 8 — Galeri Foto' },
     { num: 9, label: 'Halaman 9 — Lokasi & Tanda Kasih' },
     { num: 10, label: 'Halaman 10 — RSVP & Penutup' }
@@ -37,7 +38,7 @@
 
     var order = Array.isArray(cfg.pageOrder) && cfg.pageOrder.length
       ? cfg.pageOrder.slice()
-      : ['2', '3', '4', '5', '6', '7', '8', '9', '10'];
+      : ['2', '3', '4', '5', '6', '7', 'dresscode', '8', '9', '10'];
 
     Object.keys(baseMap).forEach(function (k) {
       if (order.indexOf(k) === -1) order.push(k);
@@ -182,6 +183,16 @@
     $('f-loc-address').value = cfg.location.address;
     $('f-loc-maps').value = cfg.location.mapsUrl;
 
+    var dc = cfg.dressCode || {};
+    if ($('f-dc-enabled')) $('f-dc-enabled').value = dc.enabled === false ? 'false' : 'true';
+    if ($('f-dc-eyebrow')) $('f-dc-eyebrow').value = dc.eyebrow || 'Busana Tamu';
+    if ($('f-dc-title')) $('f-dc-title').value = dc.title || 'Dress Code';
+    if ($('f-dc-intro')) $('f-dc-intro').value = dc.intro || 'Dengan penuh hormat, kami mengajak Bapak/Ibu/Saudara/i untuk turut menyelaraskan nuansa hangat hari bahagia kami dengan mengenakan busana bernuansa:';
+    if ($('f-dc-name')) $('f-dc-name').value = dc.colorName || 'Champagne (Avelã White)';
+    if ($('f-dc-code')) $('f-dc-code').value = dc.colorCode || '13-0916 TCX';
+    if ($('f-dc-hex')) $('f-dc-hex').value = dc.colorHex || '#E8D8C0';
+    if ($('f-dc-note')) $('f-dc-note').value = dc.note || 'Kehadiran serta doa restu Bapak/Ibu/Saudara/i tetap menjadi yang paling berarti bagi kami, sehingga pemilihan warna busana bersifat anjuran dan tidak wajib.';
+
     $('f-gift-title').value = (cfg.gift && cfg.gift.title) || 'Tanda Kasih';
     $('f-gift-method').value = (cfg.gift && cfg.gift.method) || 'DANA';
     $('f-gift-number').value = (cfg.gift && cfg.gift.accountNumber) || '';
@@ -237,6 +248,17 @@
     cfg.location.address = $('f-loc-address').value.trim();
     cfg.location.mapsUrl = $('f-loc-maps').value.trim();
     cfg.events.resepsi.address = cfg.location.address;
+
+    cfg.dressCode = {
+      enabled: $('f-dc-enabled') ? $('f-dc-enabled').value === 'true' : true,
+      eyebrow: $('f-dc-eyebrow') ? $('f-dc-eyebrow').value.trim() : 'Busana Tamu',
+      title: $('f-dc-title') ? $('f-dc-title').value.trim() : 'Dress Code',
+      intro: $('f-dc-intro') ? $('f-dc-intro').value.trim() : '',
+      colorName: $('f-dc-name') ? $('f-dc-name').value.trim() : 'Champagne (Avelã White)',
+      colorCode: $('f-dc-code') ? $('f-dc-code').value.trim() : '13-0916 TCX',
+      colorHex: $('f-dc-hex') ? $('f-dc-hex').value : '#E8D8C0',
+      note: $('f-dc-note') ? $('f-dc-note').value.trim() : ''
+    };
 
     cfg.gift = cfg.gift || {};
     cfg.gift.title = $('f-gift-title').value.trim();

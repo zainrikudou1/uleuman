@@ -88,17 +88,21 @@
 
     var vis = cfg.pageVisibility || {};
     var pageMap = {};
-    for (var p = 2; p <= 10; p++) {
-      var el = viewport.querySelector('.binder-page[data-page="' + p + '"]');
+    var builtinKeys = ['2', '3', '4', '5', '6', '7', 'dresscode', '8', '9', '10'];
+    builtinKeys.forEach(function (key) {
+      var el = viewport.querySelector('.binder-page[data-page="' + key + '"]');
       if (el) {
-        var visible = vis[p] !== false && vis[String(p)] !== false;
+        var visible = vis[key] !== false;
+        if (key === 'dresscode' && cfg.dressCode && cfg.dressCode.enabled === false) {
+          visible = false;
+        }
         if (!visible) {
           el.remove();
         } else {
-          pageMap[String(p)] = el;
+          pageMap[key] = el;
         }
       }
-    }
+    });
 
     var customList = Array.isArray(cfg.customPages) ? cfg.customPages : [];
     customList.forEach(function (cp, idx) {
@@ -146,7 +150,7 @@
 
     var order = Array.isArray(cfg.pageOrder) && cfg.pageOrder.length
       ? cfg.pageOrder.slice()
-      : ['2', '3', '4', '5', '6', '7', '8', '9', '10'];
+      : ['2', '3', '4', '5', '6', '7', 'dresscode', '8', '9', '10'];
 
     /* Append any keys present in pageMap that are missing from order */
     Object.keys(pageMap).forEach(function (k) {
@@ -236,6 +240,30 @@
       $('resepsi-time').textContent = 'Pukul: ' + cfg.events.resepsi.time;
       $('resepsi-venue').textContent = 'Tempat: ' + cfg.events.resepsi.venue;
       $('resepsi-address').textContent = cfg.events.resepsi.address;
+    }
+    if ($('dc-swatch')) {
+      var dc = cfg.dressCode || {
+        enabled: true,
+        eyebrow: 'Busana Tamu',
+        title: 'Dress Code',
+        intro: 'Dengan penuh hormat, kami mengajak Bapak/Ibu/Saudara/i untuk turut menyelaraskan nuansa hangat hari bahagia kami dengan mengenakan busana bernuansa:',
+        colorName: 'Champagne (Avelã White)',
+        colorCode: '13-0916 TCX',
+        colorHex: '#E8D8C0',
+        note: 'Kehadiran serta doa restu Bapak/Ibu/Saudara/i tetap menjadi yang paling berarti bagi kami, sehingga pemilihan warna busana bersifat anjuran dan tidak wajib.'
+      };
+      $('dc-swatch').style.background = dc.colorHex || '#E8D8C0';
+      if ($('dc-eyebrow')) $('dc-eyebrow').textContent = dc.eyebrow || 'Busana Tamu';
+      if ($('dc-title')) $('dc-title').textContent = dc.title || 'Dress Code';
+      if ($('dc-intro')) $('dc-intro').textContent = dc.intro || '';
+      if ($('dc-name')) $('dc-name').textContent = dc.colorName || 'Champagne (Avelã White)';
+      if ($('dc-code')) {
+        var codeParts = [];
+        if (dc.colorCode) codeParts.push(dc.colorCode);
+        if (dc.colorHex) codeParts.push(dc.colorHex.toUpperCase());
+        $('dc-code').textContent = codeParts.join(' • ');
+      }
+      if ($('dc-note')) $('dc-note').textContent = dc.note || '';
     }
 
     /* Page 7: Tablig Akbar */

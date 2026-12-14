@@ -41,6 +41,16 @@
         isoStart: '2026-12-31T19:00:00+07:00'
       }
     },
+    dressCode: {
+      enabled: true,
+      eyebrow: 'Busana Tamu',
+      title: 'Dress Code',
+      intro: 'Dengan penuh hormat, kami mengajak Bapak/Ibu/Saudara/i untuk turut menyelaraskan nuansa hangat hari bahagia kami dengan mengenakan busana bernuansa:',
+      colorName: 'Champagne (Avelã White)',
+      colorCode: '13-0916 TCX',
+      colorHex: '#E8D8C0',
+      note: 'Kehadiran serta doa restu Bapak/Ibu/Saudara/i tetap menjadi yang paling berarti bagi kami, sehingga pemilihan warna busana bersifat anjuran dan tidak wajib.'
+    },
     location: {
       address: 'Kp. Ninggar RT 01 RW 12, Desa Katapang, Kecamatan Katapang, Kabupaten Bandung.',
       mapsUrl: 'https://maps.app.goo.gl/opps7tLHJCER1qWw9'
@@ -97,7 +107,7 @@
       1: true, 2: true, 3: true, 4: true, 5: true,
       6: true, 7: true, 8: true, 9: true, 10: true
     },
-    pageOrder: ['2', '3', '4', '5', '6', '7', '8', '9', '10'],
+    pageOrder: ['2', '3', '4', '5', '6', '7', 'dresscode', '8', '9', '10'],
     customPages: [],
     media: {
       portraitMode: 'auto',
