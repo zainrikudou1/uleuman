@@ -90,6 +90,7 @@
       <div class="tabs">
         <button class="tab-btn active" data-tab="tab-data">Mempelai &amp; Acara</button>
         <button class="tab-btn" data-tab="tab-pages">Kelola Halaman</button>
+        <button class="tab-btn" data-tab="tab-layout">Editor Posisi Langsung</button>
         <button class="tab-btn" data-tab="tab-media">Galeri &amp; Foto</button>
         <button class="tab-btn" data-tab="tab-music">Musik, Tema &amp; Animasi</button>
         <button class="tab-btn" data-tab="tab-guests">Tamu &amp; Link WA</button>
@@ -233,6 +234,81 @@
         <div id="custom-pages-list" style="margin-top:14px; display:flex; flex-direction:column; gap:8px;"></div>
       </section>
 
+      
+      <section id="tab-layout" class="panel card">
+        <h2 style="font-family:'Cormorant Garamond',serif; margin-bottom:6px;">Editor Posisi &amp; Edit Langsung</h2>
+        <p style="font-size:0.8rem; color:var(--taupe); margin-bottom:12px;">Ketuk elemen langsung pada pratinjau atau pilih dari daftar untuk mengatur urutan (▲/▼), posisi X/Y, skala ukuran, dan edit teks secara langsung.</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:14px; align-items:start;">
+          <div>
+            <div class="fg">
+              <label for="layout-page-select">Pilih Halaman yang Diedit</label>
+              <select id="layout-page-select">
+                <option value="1">Halaman 1 — Cover Depan</option>
+                <option value="2">Halaman 2 — Pembukaan</option>
+                <option value="3">Halaman 3 — Kalam Hikmah</option>
+                <option value="4">Halaman 4 — Mempelai Pria</option>
+                <option value="5">Halaman 5 — Mempelai Wanita</option>
+                <option value="6">Halaman 6 — Resepsi Pernikahan</option>
+                <option value="7">Halaman 7 — Tablig Akbar Mujarab</option>
+                <option value="dresscode">Halaman Dress Code</option>
+                <option value="8">Halaman 8 — Galeri Foto</option>
+                <option value="9">Halaman 9 — Lokasi &amp; Tanda Kasih</option>
+                <option value="10">Halaman 10 — RSVP &amp; Penutup</option>
+              </select>
+            </div>
+            <iframe id="layout-preview-frame" title="Pratinjau Langsung Binder" style="width:100%; height:540px; border:1px solid var(--gold); border-radius:12px; background:#EFE8D8;"></iframe>
+          </div>
+          <div>
+            <div class="fg">
+              <label for="layout-page-justify">Posisi Vertikal Isi Halaman</label>
+              <select id="layout-page-justify">
+                <option value="center">Tengah (Default)</option>
+                <option value="flex-start">Rata Atas</option>
+                <option value="flex-end">Rata Bawah</option>
+              </select>
+            </div>
+            <div style="font-size:0.76rem; font-weight:700; color:var(--taupe); margin:8px 0 6px;">Urutan &amp; Tampil/Sembunyi Elemen</div>
+            <div id="layout-elements-list" style="display:flex; flex-direction:column; gap:6px; margin-bottom:12px;"></div>
+            <div id="layout-inspector" style="padding:12px; border:1px solid var(--gold); border-radius:10px; background:#FFFDF8;">
+              <div style="font-size:0.84rem; font-weight:700; margin-bottom:8px;">Pengaturan Elemen: <span id="layout-selected-label" style="color:var(--gold-dark);">-</span></div>
+              <div class="fg">
+                <label>Geser Horizontal X: <span id="layout-val-x">0</span>px</label>
+                <input id="layout-pos-x" type="range" min="-50" max="50" step="2" value="0" />
+              </div>
+              <div class="fg">
+                <label>Geser Vertikal Y: <span id="layout-val-y">0</span>px</label>
+                <input id="layout-pos-y" type="range" min="-50" max="50" step="2" value="0" />
+              </div>
+              <div class="fg">
+                <label>Ukuran / Skala: <span id="layout-val-scale">100</span>%</label>
+                <input id="layout-pos-scale" type="range" min="70" max="130" step="5" value="100" />
+              </div>
+              <div class="fg">
+                <label for="layout-pos-align">Perataan Teks</label>
+                <select id="layout-pos-align">
+                  <option value="">Default</option>
+                  <option value="left">Rata Kiri</option>
+                  <option value="center">Tengah</option>
+                  <option value="right">Rata Kanan</option>
+                </select>
+              </div>
+              <div id="layout-direct-text-wrap" class="fg hidden">
+                <label id="layout-direct-text-label" for="layout-direct-text">Edit Teks Langsung</label>
+                <textarea id="layout-direct-text" rows="2"></textarea>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+                <button id="btn-reset-element" type="button" class="btn btn-outline">Reset Elemen</button>
+                <button id="btn-reset-page-layout" type="button" class="btn btn-outline">Reset Halaman Ini</button>
+              </div>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="btn-save-layout" type="button" class="btn">Simpan Posisi &amp; Perubahan ke D1</button>
+            </div>
+            <div id="layout-status" class="status-msg hidden"></div>
+          </div>
+        </div>
+      </section>
+
       <section id="tab-media" class="panel card">
         <h2 style="font-family:'Cormorant Garamond',serif; margin-bottom:12px;">Kelola Foto Mempelai &amp; Galeri Scrapbook</h2>
         <div class="fg" style="margin-bottom:14px; padding:10px; border:1px dashed var(--gold); border-radius:8px;">
@@ -352,7 +428,7 @@
     </main>
   </div>
 
-  <script src="/js/official-data.js?v=20261214"></script>
-  <script src="/js/admin.js?v=20261214"></script>
+  <script src="/js/official-data.js?v=20261214c"></script>
+  <script src="/js/admin.js?v=20261214c"></script>
 </body>
 </html>
