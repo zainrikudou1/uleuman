@@ -985,40 +985,72 @@ body::before {
 }
 
 /* Cover Calligraphy Arch & Arabic Mode */
-.cover-calligraphy-arch {
-  position: relative;
-  margin: 0 auto 10px;
-  padding: 58px 20px 14px;
-  border-radius: 14px;
-  border: 1.5px solid var(--gold);
-  background: linear-gradient(180deg, rgba(40, 36, 30, 0.25) 0%, rgba(40, 36, 30, 0.72) 100%),
-              url('/assets/cover-arch.jpg?v=20261214b') center top / cover no-repeat;
-  box-shadow: 0 10px 24px rgba(56, 53, 47, 0.22), inset 0 0 18px rgba(198, 166, 107, 0.22);
-  text-align: center;
+.cover-arch-wrap {
   width: 100%;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 2px auto 6px;
 }
 
-.cover-bismillah-gold {
-  font-family: 'Aref Ruqaa', var(--font-arabic);
-  font-size: clamp(1.12rem, 3.8vw, 1.32rem);
+.cover-bismillah-top {
+  font-family: 'Aref Ruqaa', 'Amiri Quran', var(--font-arabic);
+  font-size: clamp(1.18rem, 4.1vw, 1.42rem);
   font-weight: 700;
-  line-height: 1.55;
-  color: #F6E5BD;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  line-height: 1.6;
+  color: var(--gold-dark);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
   direction: rtl;
   unicode-bidi: isolate;
+  margin-bottom: 4px;
+}
+
+.cover-calligraphy-arch {
+  position: relative;
+  width: 100%;
+  max-width: 248px;
+  margin: 0 auto;
+  padding: 84px 16px 16px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(198, 166, 107, 0.9);
+  background: url('/assets/cover-arch.jpg?v=20261214d') center top / cover no-repeat;
+  box-shadow: 0 10px 24px rgba(56, 53, 47, 0.28), inset 0 0 0 1px rgba(248, 244, 234, 0.16);
+  overflow: hidden;
+  text-align: center;
+}
+
+.cover-calligraphy-arch::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 18, 14, 0.04) 0%, rgba(20, 18, 14, 0.35) 55%, rgba(16, 14, 11, 0.62) 100%);
+  pointer-events: none;
+}
+
+.cover-calligraphy-arch > * {
+  position: relative;
+  z-index: 2;
 }
 
 .cover-ayah-arabic {
-  font-family: 'Aref Ruqaa', var(--font-arabic);
-  font-size: clamp(0.92rem, 3.1vw, 1.08rem);
-  line-height: 1.72;
-  color: #FCF8EE;
-  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+  font-family: 'Amiri Quran', 'Scheherazade New', var(--font-arabic);
+  font-size: clamp(0.95rem, 3.2vw, 1.12rem);
+  line-height: 1.95;
+  color: #F6E2B3;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.78);
   direction: rtl;
   unicode-bidi: isolate;
-  margin-top: 2px;
+}
+
+.cover-ayah-sub {
+  font-family: 'Aref Ruqaa', 'Amiri Quran', var(--font-arabic);
+  font-size: clamp(0.86rem, 2.9vw, 1rem);
+  line-height: 1.8;
+  color: #FCF6E8;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.75);
+  direction: rtl;
+  unicode-bidi: isolate;
+  margin-top: 4px;
 }
 
 .binder-book[data-lang="ar"] .page-frame {
