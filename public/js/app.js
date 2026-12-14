@@ -11,6 +11,7 @@
   var isMusicPlaying = false;
   var musicVolume = cfg.music ? cfg.music.volume : 0.55;
   var binderInitialized = false;
+  var currentLang = 'id';
 
   function $(id) { return document.getElementById(id); }
 
@@ -342,6 +343,154 @@
     }
   }
 
+
+  function applyLanguageMode(lang) {
+    currentLang = lang === 'ar' ? 'ar' : 'id';
+    var book = $('binder-book');
+    if (book) book.setAttribute('data-lang', currentLang);
+    var langBtn = $('btn-lang-toggle');
+    if (langBtn) {
+      langBtn.textContent = currentLang === 'ar' ? 'Latin / ID' : 'عربي / ID';
+      langBtn.classList.toggle('active', currentLang === 'ar');
+    }
+
+    if (currentLang === 'id') {
+      populateData();
+      if ($('cover-badge')) $('cover-badge').textContent = 'THE WEDDING INVITATION';
+      if ($('cover-guest-label')) $('cover-guest-label').textContent = 'Kepada Yth.';
+      if ($('btn-open-invitation')) $('btn-open-invitation').textContent = 'BUKA UNDANGAN';
+      if ($('opening-eyebrow')) $('opening-eyebrow').textContent = 'Mukadimah';
+      if ($('hikmah-eyebrow')) $('hikmah-eyebrow').textContent = 'Catatan Hikmah';
+      if ($('hikmah-title')) $('hikmah-title').textContent = 'Kalam Hikmah Pernikahan';
+      if ($('groom-eyebrow')) $('groom-eyebrow').textContent = 'Mempelai Pria';
+      if ($('groom-son-label')) $('groom-son-label').textContent = 'Putra dari';
+      if ($('bride-eyebrow')) $('bride-eyebrow').textContent = 'Mempelai Wanita';
+      if ($('bride-daughter-label')) $('bride-daughter-label').textContent = 'Putri dari';
+      if ($('resepsi-eyebrow')) $('resepsi-eyebrow').textContent = 'Rangkaian Acara Pertama (Siang)';
+      if ($('tablig-eyebrow')) $('tablig-eyebrow').textContent = 'Acara Tersendiri • Malam Hari';
+      if ($('tablig-loc-label')) $('tablig-loc-label').textContent = 'Lokasi';
+      if ($('tablig-note')) $('tablig-note').textContent = 'Catatan: Acara ini merupakan rangkaian tersendiri pada malam hari setelah Resepsi Pernikahan.';
+      if ($('gallery-eyebrow')) $('gallery-eyebrow').textContent = 'Scrapbook Binder';
+      if ($('gallery-title')) $('gallery-title').textContent = 'Galeri Foto';
+      if ($('loc-eyebrow')) $('loc-eyebrow').textContent = 'Bagian A • Lokasi Acara';
+      if ($('btn-open-maps')) $('btn-open-maps').textContent = 'BUKA LOKASI';
+      if ($('btn-copy-address')) $('btn-copy-address').textContent = 'SALIN ALAMAT';
+      if ($('btn-copy-dana')) $('btn-copy-dana').textContent = 'SALIN NOMOR';
+      if ($('rsvp-eyebrow')) $('rsvp-eyebrow').textContent = 'Konfirmasi & Doa Restu';
+      if ($('rsvp-title')) $('rsvp-title').textContent = 'RSVP & Penutup';
+      if ($('lbl-rsvp-name')) $('lbl-rsvp-name').textContent = 'Nama Tamu';
+      if ($('lbl-rsvp-att')) $('lbl-rsvp-att').textContent = 'Kehadiran';
+      if ($('lbl-rsvp-cnt')) $('lbl-rsvp-cnt').textContent = 'Jumlah';
+      if ($('lbl-rsvp-msg')) $('lbl-rsvp-msg').textContent = 'Pesan dan Doa';
+      if ($('btn-rsvp-submit')) $('btn-rsvp-submit').textContent = 'Kirim RSVP & Doa';
+      if ($('closing-family-prefix')) $('closing-family-prefix').textContent = 'Keluarga Besar:';
+      if ($('btn-cover')) $('btn-cover').textContent = 'Cover';
+      if ($('btn-prev')) $('btn-prev').textContent = '‹ Prev';
+      if ($('btn-next')) $('btn-next').textContent = 'Next ›';
+      document.querySelectorAll('.countdown-unit').forEach(function (el, i) {
+        el.textContent = ['Hari', 'Jam', 'Menit', 'Detik'][i % 4];
+      });
+      if (autoCtrl && $('btn-autoplay-toggle')) {
+        $('btn-autoplay-toggle').textContent = autoCtrl.isPlaying ? '❚❚ Pause' : '▶ Play';
+      }
+      updateMusicUI();
+      return;
+    }
+
+    /* Arabic RTL Mode for all text */
+    if ($('cover-badge')) $('cover-badge').textContent = 'دعوة حفل الزفاف المبارك';
+    if ($('cover-couple')) $('cover-couple').textContent = cfg.groom.arabicName + ' و ' + cfg.bride.arabicName;
+    if ($('cover-date')) $('cover-date').textContent = 'الخميس، ٣١ ديسمبر ٢٠٢٦';
+    if ($('cover-guest-label')) $('cover-guest-label').textContent = 'إلى حضرة المكرم';
+    if ($('btn-open-invitation')) $('btn-open-invitation').textContent = 'افتح الدعوة';
+
+    if ($('opening-eyebrow')) $('opening-eyebrow').textContent = 'المقدمة';
+    if ($('opening-salam')) $('opening-salam').textContent = 'اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ';
+    if ($('opening-p1')) $('opening-p1').textContent = 'بعون الله وتوفيقه وابتغاء مرضاته، نتشرف بدعوتكم لحضور حفل زفاف ابنينا.';
+    if ($('opening-p2')) $('opening-p2').textContent = 'وإن حضوركم ودعاءكم المبارك يزيد حفلنا بهجةً وسرورًا.';
+
+    if ($('hikmah-eyebrow')) $('hikmah-eyebrow').textContent = 'حكم الزواج';
+    if ($('hikmah-title')) $('hikmah-title').textContent = 'نصيحة وحكمة الزواج';
+    var hikmahBox = $('hikmah-body');
+    if (hikmahBox) {
+      hikmahBox.innerHTML =
+        '<p>ليست الحياة الزوجية مجرد اجتماع شخصين في عقد، بل هي رحلة روحين يتعاونان على الطاعة والبر.</p>' +
+        '<p>وليس الحب فقط في توافق الطباع، بل في الثبات والمودة والرحمة حين تتقلب ظروف الحياة.</p>' +
+        '<p>فأجمل الزواج ما كان الله غايته ومرضاته سبحانه منهجه ودليله.</p>' +
+        '<p class="hikmah-closing">أبحرا معًا في سفينة المودة، وأرسيا على شاطئ الصبر، واجعلا التقوى بوصلة المسير.</p>';
+    }
+
+    if ($('groom-eyebrow')) $('groom-eyebrow').textContent = 'العريس';
+    if ($('groom-name')) $('groom-name').textContent = cfg.groom.arabicName;
+    if ($('groom-nick')) $('groom-nick').textContent = '(أودين)';
+    if ($('groom-son-label')) $('groom-son-label').textContent = 'نجل';
+    if ($('groom-parents')) $('groom-parents').textContent = 'نجل السيد المرحوم تاتانغ صوليحين والسيدة ستي جوجة.';
+
+    if ($('bride-eyebrow')) $('bride-eyebrow').textContent = 'العروس';
+    if ($('bride-name')) $('bride-name').textContent = cfg.bride.arabicName;
+    if ($('bride-nick')) $('bride-nick').textContent = '(ديجه)';
+    if ($('bride-daughter-label')) $('bride-daughter-label').textContent = 'كريمة';
+    if ($('bride-parents')) $('bride-parents').textContent = 'كريمة السيد محمد جنيدي والسيدة إيماس روحيبة.';
+
+    if ($('resepsi-eyebrow')) $('resepsi-eyebrow').textContent = 'البرنامج الأول (نهارًا)';
+    if ($('resepsi-title')) $('resepsi-title').textContent = 'وليمة العرس';
+    if ($('resepsi-date')) $('resepsi-date').textContent = 'الخميس، ٣١ ديسمبر ٢٠٢٦';
+    if ($('resepsi-time')) $('resepsi-time').textContent = 'الوقت: ٠٨:٠٠ صباحًا بتوقيت غرب إندونيسيا – حتى الانتهاء';
+    if ($('resepsi-venue')) $('resepsi-venue').textContent = 'المكان: منزل العروس';
+    if ($('resepsi-address')) $('resepsi-address').textContent = 'قرية نينغار RT 01 RW 12، كاتابانغ، مقاطعة باندونغ.';
+
+    if ($('tablig-eyebrow')) $('tablig-eyebrow').textContent = 'برنامج مستقل • مساءً';
+    if ($('tablig-title')) $('tablig-title').textContent = 'التبليغ الأكبر مجرب';
+    if ($('tablig-sub')) $('tablig-sub').textContent = 'مولودان ورجبان';
+    if ($('tablig-date')) $('tablig-date').textContent = 'الخميس، ٣١ ديسمبر ٢٠٢٦';
+    if ($('tablig-time')) $('tablig-time').textContent = 'الوقت: ١٩:٠٠ مساءً بتوقيت غرب إندونيسيا – حتى الانتهاء';
+    if ($('tablig-loc-label')) $('tablig-loc-label').textContent = 'الموقع';
+    if ($('tablig-address')) $('tablig-address').textContent = 'قرية نينغار RT 01 RW 12، كاتابانغ، مقاطعة باندونغ.';
+    if ($('tablig-note')) $('tablig-note').textContent = 'ملاحظة: هذا المجلس برنامج مستقل يُعقد مساءً بعد وليمة العرس.';
+
+    if ($('dc-eyebrow')) $('dc-eyebrow').textContent = 'لون اللباس المقترح';
+    if ($('dc-title')) $('dc-title').textContent = 'زيّ الضيوف';
+    if ($('dc-intro')) $('dc-intro').textContent = 'يسعدنا بكل ود واحترام مشاركتكم أجواء حفلنا المبارك بارتداء ملابس بألوان هادئة متناسقة:';
+    if ($('dc-name')) $('dc-name').textContent = 'شمبانيا (أبيض ناعم)';
+    if ($('dc-note')) $('dc-note').textContent = 'إن حضوركم ودعاءكم هما الأهم لدينا، واختيار اللون مستحب وليس إلزاميًا.';
+
+    if ($('gallery-eyebrow')) $('gallery-eyebrow').textContent = 'ألبوم الذكريات';
+    if ($('gallery-title')) $('gallery-title').textContent = 'معرض الصور';
+
+    if ($('loc-eyebrow')) $('loc-eyebrow').textContent = 'القسم الأول • موقع الحفل';
+    if ($('loc-address')) $('loc-address').textContent = 'قرية نينغار RT 01 RW 12، كاتابانغ، مقاطعة باندونغ.';
+    if ($('btn-open-maps')) $('btn-open-maps').textContent = 'افتح الموقع';
+    if ($('btn-copy-address')) $('btn-copy-address').textContent = 'نسخ العنوان';
+    if ($('gift-title')) $('gift-title').textContent = 'القسم الثاني • هدية المودة';
+    if ($('dana-note')) $('dana-note').textContent = 'لمن يرغب من الأهل والأحبة في تقديم هدية مودة، فحضوركم ودعاؤكم هما أسعد ما نرجوه.';
+    if ($('dana-name')) $('dana-name').textContent = 'باسم: ' + cfg.bride.arabicName;
+    if ($('btn-copy-dana')) $('btn-copy-dana').textContent = 'نسخ الرقم';
+    if ($('dana-voluntary')) $('dana-voluntary').textContent = 'تقديم الهدية تطوعي بالكامل.';
+
+    if ($('rsvp-eyebrow')) $('rsvp-eyebrow').textContent = 'تأكيد الحضور والدعاء';
+    if ($('rsvp-title')) $('rsvp-title').textContent = 'تأكيد الحضور والختام';
+    if ($('lbl-rsvp-name')) $('lbl-rsvp-name').textContent = 'اسم الضيف';
+    if ($('lbl-rsvp-att')) $('lbl-rsvp-att').textContent = 'الحضور';
+    if ($('lbl-rsvp-cnt')) $('lbl-rsvp-cnt').textContent = 'العدد';
+    if ($('lbl-rsvp-msg')) $('lbl-rsvp-msg').textContent = 'رسالة ودعاء';
+    if ($('btn-rsvp-submit')) $('btn-rsvp-submit').textContent = 'إرسال التأكيد والدعاء';
+    if ($('closing-text')) $('closing-text').textContent = 'لا نرجو منكم سوى الدعاء الصالح والبركة، نسأل الله أن يجمع بينهما في خير، وجزاكم الله خير الجزاء على حضوركم ومودتكم.';
+    if ($('closing-salam')) $('closing-salam').textContent = 'وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ';
+    if ($('closing-family-prefix')) $('closing-family-prefix').textContent = 'العائلة الكريمة:';
+    if ($('closing-family')) $('closing-family').textContent = cfg.groom.arabicName + ' و ' + cfg.bride.arabicName;
+
+    if ($('btn-cover')) $('btn-cover').textContent = 'الغلاف';
+    if ($('btn-prev')) $('btn-prev').textContent = '‹ السابق';
+    if ($('btn-next')) $('btn-next').textContent = 'التالي ›';
+    document.querySelectorAll('.countdown-unit').forEach(function (el, i) {
+      el.textContent = ['أيام', 'ساعات', 'دقائق', 'ثوانٍ'][i % 4];
+    });
+    if (autoCtrl && $('btn-autoplay-toggle')) {
+      $('btn-autoplay-toggle').textContent = autoCtrl.isPlaying ? '❚❚ إيقاف' : '▶ تشغيل';
+    }
+    updateMusicUI();
+  }
+
   function renderPortrait(container, src, initial, label, cartoonSrc) {
     if (!container) return;
     container.innerHTML = '';
@@ -495,7 +644,7 @@
   function updateMusicUI() {
     var btn = $('btn-music-toggle');
     if (!btn) return;
-    btn.textContent = isMusicPlaying ? '♪ Musik: ON' : '♪ Musik: OFF';
+    btn.textContent = currentLang === 'ar' ? (isMusicPlaying ? '♪ الصوت: تشغيل' : '♪ الصوت: إيقاف') : (isMusicPlaying ? '♪ Musik: ON' : '♪ Musik: OFF');
     btn.classList.toggle('active', isMusicPlaying);
   }
 
@@ -536,7 +685,7 @@
         function (playing) {
           var btn = $('btn-autoplay-toggle');
           if (btn) {
-            btn.textContent = playing ? '❚❚ Pause' : '▶ Play';
+            btn.textContent = currentLang === 'ar' ? (playing ? '❚❚ إيقاف' : '▶ تشغيل') : (playing ? '❚❚ Pause' : '▶ Play');
             btn.classList.toggle('active', playing);
           }
         }
@@ -602,6 +751,12 @@
     $('btn-autoplay-toggle').addEventListener('click', function () {
       autoCtrl.toggle();
     });
+
+    if ($('btn-lang-toggle')) {
+      $('btn-lang-toggle').addEventListener('click', function () {
+        applyLanguageMode(currentLang === 'ar' ? 'id' : 'ar');
+      });
+    }
 
     $('btn-music-toggle').addEventListener('click', function () {
       if (isMusicPlaying) stopMusic();
