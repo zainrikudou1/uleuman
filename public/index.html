@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/binder.css" />
+  <link rel="stylesheet" href="/css/binder.css?v=20261214" />
 </head>
 <body>
   <div class="app-shell">
@@ -18,6 +18,7 @@
     <header class="top-bar">
       <div class="brand-mini">Saepudin &amp; Khodijah</div>
       <div class="music-controls">
+        <button id="btn-lang-toggle" type="button" class="btn-pill" aria-label="Ganti mode Arab atau Latin">عربي / ID</button>
         <button id="btn-music-toggle" type="button" class="btn-pill" aria-label="Putar atau jeda musik">♪ Musik: OFF</button>
         <input id="music-volume" class="volume-slider" type="range" min="0" max="1" step="0.05" value="0.55" aria-label="Volume musik" />
       </div>
@@ -35,13 +36,17 @@
           <section class="binder-page binder-cover-page" data-page="1">
             <div class="page-inner">
               <div class="page-frame">
-                <div class="cover-badge">THE WEDDING INVITATION</div>
-                <svg class="cover-ornament" viewBox="0 0 120 36" fill="none" aria-hidden="true">
-                  <path d="M10 18 Q35 4 60 18 Q85 32 110 18" stroke="#C6A66B" stroke-width="1.3" fill="none"/>
-                  <circle cx="60" cy="18" r="3.5" fill="#C6A66B"/>
-                  <circle cx="38" cy="13" r="1.8" fill="#C6A66B"/>
-                  <circle cx="82" cy="23" r="1.8" fill="#C6A66B"/>
-                </svg>
+                <div class="cover-badge" id="cover-badge">THE WEDDING INVITATION</div>
+                <div class="cover-calligraphy-arch">
+                  <svg class="cover-calligraphy-rings" viewBox="0 0 120 52" fill="none" aria-hidden="true">
+                    <circle cx="48" cy="27" r="17" stroke="#C6A66B" stroke-width="1.8"/>
+                    <circle cx="72" cy="27" r="17" stroke="#9B7C44" stroke-width="1.8"/>
+                    <path d="M55 10 Q60 3 65 10" stroke="#C6A66B" stroke-width="1.4" fill="none"/>
+                    <circle cx="60" cy="5" r="2" fill="#C6A66B"/>
+                  </svg>
+                  <div class="arabic-text" style="font-size:1.05rem; line-height:1.45;" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                  <div class="cover-ayah-arabic" dir="rtl" lang="ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا</div>
+                </div>
                 <h1 class="couple-title" id="cover-couple">Saepudin Hidayatullah &amp; Khodijah</h1>
                 <div class="arabic-text cover-arabic" id="cover-arabic" dir="rtl" lang="ar">سيف الدين هداية الله &amp; خديجة</div>
                 <div class="divider-gold"><span class="divider-diamond"></span></div>
@@ -53,7 +58,7 @@
                   <div class="countdown-cell"><div class="countdown-num" id="cover-cd-secs">00</div><div class="countdown-unit">Detik</div></div>
                 </div>
                 <div class="guest-box" style="margin-top:10px; margin-bottom:10px;">
-                  <div class="guest-label">Kepada Yth.</div>
+                  <div class="guest-label" id="cover-guest-label">Kepada Yth.</div>
                   <div class="guest-name" id="guest-name-display">Bapak/Ibu/Saudara/i</div>
                 </div>
                 <button id="btn-open-invitation" type="button" class="btn-primary">BUKA UNDANGAN</button>
@@ -66,7 +71,7 @@
           <section class="binder-page" data-page="2">
             <div class="page-inner">
               <div class="page-frame">
-                <div class="section-eyebrow">Mukadimah</div>
+                <div class="section-eyebrow" id="opening-eyebrow">Mukadimah</div>
                 <div class="arabic-text" style="font-size:1.55rem; margin:10px 0;" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
                 <div class="divider-gold"><span class="divider-diamond"></span></div>
                 <p class="body-serif" id="opening-salam" style="font-weight:700; margin-bottom:12px;">Assalamu'alaikum Warahmatullahi Wabarakatuh.</p>
@@ -81,8 +86,8 @@
           <section class="binder-page" data-page="3">
             <div class="page-inner">
               <div class="page-frame">
-                <div class="section-eyebrow">Catatan Hikmah</div>
-                <h2 class="section-title" style="margin-bottom:12px;">Kalam Hikmah Pernikahan</h2>
+                <div class="section-eyebrow" id="hikmah-eyebrow">Catatan Hikmah</div>
+                <h2 class="section-title" id="hikmah-title" style="margin-bottom:12px;">Kalam Hikmah Pernikahan</h2>
                 <div class="hikmah-sheet" id="hikmah-body">
                   <p>Rumah tangga bukanlah sekadar pertemuan dua insan dalam satu ikatan, melainkan perjalanan dua jiwa untuk saling menyempurnakan dalam ketaatan.</p>
                   <p>Cinta bukan hanya tentang menemukan seseorang yang selalu sejalan, tetapi tentang kesediaan untuk tetap bergandengan tangan ketika jalan kehidupan tidak selalu mudah.</p>
@@ -98,13 +103,13 @@
           <section class="binder-page" data-page="4">
             <div class="page-inner">
               <div class="page-frame">
-                <div class="section-eyebrow">Mempelai Pria</div>
+                <div class="section-eyebrow" id="groom-eyebrow">Mempelai Pria</div>
                 <div class="portrait-frame" id="groom-portrait"></div>
                 <h2 class="section-title" id="groom-name">SAEPUDIN HIDAYATULLAH</h2>
                 <div class="arabic-text" id="groom-arabic" style="font-size:1.45rem; margin:4px 0;" dir="rtl" lang="ar">سيف الدين هداية الله</div>
                 <div style="text-align:center; font-family:var(--font-serif); font-style:italic; color:var(--taupe); margin-bottom:8px;" id="groom-nick">(Udin)</div>
                 <div class="divider-gold"><span class="divider-diamond"></span></div>
-                <div style="text-align:center; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--taupe);">Putra dari</div>
+                <div id="groom-son-label" style="text-align:center; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--taupe);">Putra dari</div>
                 <p class="body-serif" id="groom-parents" style="margin-top:4px;">Putra dari Bapak Alm. Tatang Sholihin dan Ibu Siti Jaujah.</p>
               </div>
               <span class="page-number-badge">4</span>
@@ -115,13 +120,13 @@
           <section class="binder-page" data-page="5">
             <div class="page-inner">
               <div class="page-frame">
-                <div class="section-eyebrow">Mempelai Wanita</div>
+                <div class="section-eyebrow" id="bride-eyebrow">Mempelai Wanita</div>
                 <div class="portrait-frame" id="bride-portrait"></div>
                 <h2 class="section-title" id="bride-name">KHODIJAH</h2>
                 <div class="arabic-text" id="bride-arabic" style="font-size:1.55rem; margin:4px 0;" dir="rtl" lang="ar">خديجة</div>
                 <div style="text-align:center; font-family:var(--font-serif); font-style:italic; color:var(--taupe); margin-bottom:8px;" id="bride-nick">(Dijah)</div>
                 <div class="divider-gold"><span class="divider-diamond"></span></div>
-                <div style="text-align:center; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--taupe);">Putri dari</div>
+                <div id="bride-daughter-label" style="text-align:center; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--taupe);">Putri dari</div>
                 <p class="body-serif" id="bride-parents" style="margin-top:4px;">Putri dari Bapak Muhammad Junaedi dan Ibu Imas Rohibah.</p>
               </div>
               <span class="page-number-badge">5</span>
@@ -132,7 +137,7 @@
           <section class="binder-page" data-page="6">
             <div class="page-inner">
               <div class="page-frame">
-                <div class="section-eyebrow">Rangkaian Acara Pertama (Siang)</div>
+                <div class="section-eyebrow" id="resepsi-eyebrow">Rangkaian Acara Pertama (Siang)</div>
                 <h2 class="section-title" id="resepsi-title" style="margin-bottom:10px;">RESEPSI PERNIKAHAN</h2>
                 <div class="event-card">
                   <div style="font-family:var(--font-serif); font-size:1.15rem; font-weight:700;" id="resepsi-date">Kamis, 31 Desember 2026</div>
@@ -157,16 +162,16 @@
             <div class="page-inner">
               <div class="page-frame">
                 <div class="event-card evening">
-                  <div class="section-eyebrow">Acara Tersendiri • Malam Hari</div>
+                  <div class="section-eyebrow" id="tablig-eyebrow">Acara Tersendiri • Malam Hari</div>
                   <h2 class="section-title" id="tablig-title">TABLIG AKBAR MUJARAB</h2>
                   <div style="font-family:var(--font-serif); font-style:italic; color:var(--gold-light); margin-top:4px;" id="tablig-sub">Muludan Rajaban</div>
                   <div class="divider-gold"><span class="divider-diamond"></span></div>
                   <div style="font-family:var(--font-serif); font-size:1.1rem; font-weight:700;" id="tablig-date">Kamis, 31 Desember 2026</div>
                   <div style="font-size:0.88rem; font-weight:600; color:var(--gold-light); margin:8px 0;" id="tablig-time">Pukul: 19.00 WIB – selesai</div>
-                  <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold-light); margin-top:6px;">Lokasi</div>
+                  <div id="tablig-loc-label" style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold-light); margin-top:6px;">Lokasi</div>
                   <div style="font-size:0.82rem; line-height:1.5; margin-top:3px;" id="tablig-address">Kp. Ninggar RT 01 RW 12, Desa Katapang, Kecamatan Katapang, Kabupaten Bandung.</div>
                   <div style="margin-top:12px; padding:7px 10px; border-radius:6px; background:rgba(198,166,107,0.16); font-size:0.74rem; color:var(--gold-light);">
-                    Catatan: Acara ini merupakan rangkaian tersendiri pada malam hari setelah Resepsi Pernikahan.
+                    <span id="tablig-note">Catatan: Acara ini merupakan rangkaian tersendiri pada malam hari setelah Resepsi Pernikahan.</span>
                   </div>
                 </div>
               </div>
@@ -198,8 +203,8 @@
           <section class="binder-page" data-page="8">
             <div class="page-inner">
               <div class="page-frame" style="justify-content:flex-start;">
-                <div class="section-eyebrow">Scrapbook Binder</div>
-                <h2 class="section-title">Galeri Foto</h2>
+                <div class="section-eyebrow" id="gallery-eyebrow">Scrapbook Binder</div>
+                <h2 class="section-title" id="gallery-title">Galeri Foto</h2>
                 <div class="scrapbook-grid" id="scrapbook-grid"></div>
               </div>
               <span class="page-number-badge">8</span>
@@ -211,7 +216,7 @@
             <div class="page-inner">
               <div class="page-frame" style="justify-content:flex-start; gap:8px;">
                 <div class="info-card">
-                  <div class="section-eyebrow" style="text-align:left;">Bagian A • Lokasi Acara</div>
+                  <div class="section-eyebrow" id="loc-eyebrow" style="text-align:left;">Bagian A • Lokasi Acara</div>
                   <p class="body-sans" id="loc-address" style="font-weight:600;">Kp. Ninggar RT 01 RW 12, Desa Katapang, Kecamatan Katapang, Kabupaten Bandung.</p>
                   <div class="qr-wrap">
                     <div class="qr-box" id="qr-code-box"></div>
@@ -228,7 +233,7 @@
                     <span class="dana-badge" id="dana-method">DANA</span>
                   </div>
                   <p style="font-size:0.74rem; line-height:1.45; color:var(--taupe); margin-bottom:6px;" id="dana-note">Bagi keluarga, kerabat, dan sahabat yang berkenan menyampaikan tanda kasih, dapat melalui informasi berikut. Kehadiran serta doa restu merupakan kebahagiaan yang paling berarti bagi kami.</p>
-                  <div style="font-family:var(--font-serif); font-size:1.15rem; font-weight:700;" id="dana-number">+62 895-2451-8794</div>
+                  <div class="ltr-keep" style="font-family:var(--font-serif); font-size:1.15rem; font-weight:700;" id="dana-number">+62 895-2451-8794</div>
                   <div style="font-size:0.78rem; color:var(--taupe); margin-bottom:6px;" id="dana-name">a.n. Khodijah</div>
                   <button id="btn-copy-dana" type="button" class="btn-outline" style="width:100%;">SALIN NOMOR</button>
                   <div id="dana-voluntary" style="font-size:0.68rem; color:var(--taupe); text-align:center; margin-top:4px;">Pemberian tanda kasih bersifat sukarela.</div>
@@ -242,16 +247,16 @@
           <section class="binder-page" data-page="10">
             <div class="page-inner">
               <div class="page-frame" style="justify-content:flex-start;">
-                <div class="section-eyebrow">Konfirmasi &amp; Doa Restu</div>
-                <h2 class="section-title" style="font-size:1.25rem; margin-bottom:8px;">RSVP &amp; Penutup</h2>
+                <div class="section-eyebrow" id="rsvp-eyebrow">Konfirmasi &amp; Doa Restu</div>
+                <h2 class="section-title" id="rsvp-title" style="font-size:1.25rem; margin-bottom:8px;">RSVP &amp; Penutup</h2>
                 <form id="rsvp-form">
                   <div class="form-group">
-                    <label class="form-label" for="rsvp-name">Nama Tamu</label>
+                    <label class="form-label" id="lbl-rsvp-name" for="rsvp-name">Nama Tamu</label>
                     <input id="rsvp-name" class="form-input" type="text" required maxlength="80" placeholder="Nama lengkap Anda" />
                   </div>
                   <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:6px;">
                     <div class="form-group">
-                      <label class="form-label" for="rsvp-attendance">Kehadiran</label>
+                      <label class="form-label" id="lbl-rsvp-att" for="rsvp-attendance">Kehadiran</label>
                       <select id="rsvp-attendance" class="form-select">
                         <option value="hadir">Hadir</option>
                         <option value="tidak_hadir">Tidak Hadir</option>
@@ -259,15 +264,15 @@
                       </select>
                     </div>
                     <div class="form-group">
-                      <label class="form-label" for="rsvp-count">Jumlah</label>
+                      <label class="form-label" id="lbl-rsvp-cnt" for="rsvp-count">Jumlah</label>
                       <input id="rsvp-count" class="form-input" type="number" min="1" max="20" value="1" />
                     </div>
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="rsvp-message">Pesan dan Doa</label>
+                    <label class="form-label" id="lbl-rsvp-msg" for="rsvp-message">Pesan dan Doa</label>
                     <textarea id="rsvp-message" class="form-textarea" rows="2" maxlength="400" placeholder="Tuliskan doa restu untuk kedua mempelai..."></textarea>
                   </div>
-                  <button type="submit" class="btn-primary" style="padding:8px 12px; font-size:0.78rem;">Kirim RSVP &amp; Doa</button>
+                  <button type="submit" id="btn-rsvp-submit" class="btn-primary" style="padding:8px 12px; font-size:0.78rem;">Kirim RSVP &amp; Doa</button>
                 </form>
 
                 <div class="wishes-list" id="wishes-list"></div>
@@ -275,7 +280,7 @@
                 <div style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(198,166,107,0.4); font-family:var(--font-serif); font-size:0.82rem; line-height:1.45; text-align:center;">
                   <p id="closing-text">Tiada yang lebih kami harapkan selain doa dan restu dari keluarga, kerabat, serta sahabat sekalian. Semoga setiap langkah menuju hari bahagia ini senantiasa berada dalam limpahan rahmat dan keberkahan Allah SWT. Atas kehadiran, doa, dan perhatian yang diberikan, kami mengucapkan terima kasih.</p>
                   <p id="closing-salam" style="font-weight:700; margin-top:4px;">Wassalamu'alaikum Warahmatullahi Wabarakatuh.</p>
-                  <p style="color:var(--taupe); margin-top:2px;">Keluarga Besar: <strong id="closing-family">Saepudin Hidayatullah &amp; Khodijah.</strong></p>
+                  <p style="color:var(--taupe); margin-top:2px;"><span id="closing-family-prefix">Keluarga Besar:</span> <strong id="closing-family">Saepudin Hidayatullah &amp; Khodijah.</strong></p>
                 </div>
               </div>
               <span class="page-number-badge">10</span>
@@ -308,9 +313,9 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js" defer></script>
-  <script src="/js/official-data.js"></script>
-  <script src="/js/qr-generator.js"></script>
-  <script src="/js/binder-engine.js"></script>
-  <script src="/js/app.js"></script>
+  <script src="/js/official-data.js?v=20261214"></script>
+  <script src="/js/qr-generator.js?v=20261214"></script>
+  <script src="/js/binder-engine.js?v=20261214"></script>
+  <script src="/js/app.js?v=20261214"></script>
 </body>
 </html>
