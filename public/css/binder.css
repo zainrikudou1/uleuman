@@ -986,30 +986,39 @@ body::before {
 
 /* Cover Calligraphy Arch & Arabic Mode */
 .cover-calligraphy-arch {
-  margin: 0 auto 8px;
-  padding: 10px 12px 9px;
-  border-radius: 90px 90px 14px 14px;
-  border: 1.5px solid rgba(198, 166, 107, 0.72);
-  background: linear-gradient(180deg, rgba(233, 223, 201, 0.55) 0%, rgba(248, 244, 234, 0.88) 100%);
-  box-shadow: inset 0 0 14px rgba(198, 166, 107, 0.16);
+  position: relative;
+  margin: 0 auto 10px;
+  padding: 58px 20px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(180deg, rgba(40, 36, 30, 0.25) 0%, rgba(40, 36, 30, 0.72) 100%),
+              url('/assets/cover-arch.jpg?v=20261214b') center top / cover no-repeat;
+  box-shadow: 0 10px 24px rgba(56, 53, 47, 0.22), inset 0 0 18px rgba(198, 166, 107, 0.22);
   text-align: center;
   width: 100%;
+  overflow: hidden;
 }
 
-.cover-calligraphy-rings {
-  display: block;
-  margin: 0 auto 2px;
-  width: 68px;
-  height: 30px;
+.cover-bismillah-gold {
+  font-family: 'Aref Ruqaa', var(--font-arabic);
+  font-size: clamp(1.12rem, 3.8vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.55;
+  color: #F6E5BD;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  direction: rtl;
+  unicode-bidi: isolate;
 }
 
 .cover-ayah-arabic {
-  font-family: var(--font-arabic);
-  font-size: clamp(0.95rem, 3.1vw, 1.12rem);
-  line-height: 1.65;
-  color: var(--charcoal);
+  font-family: 'Aref Ruqaa', var(--font-arabic);
+  font-size: clamp(0.92rem, 3.1vw, 1.08rem);
+  line-height: 1.72;
+  color: #FCF8EE;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
   direction: rtl;
   unicode-bidi: isolate;
+  margin-top: 2px;
 }
 
 .binder-book[data-lang="ar"] .page-frame {
