@@ -216,6 +216,17 @@
 
       <section id="tab-media" class="panel card">
         <h2 style="font-family:'Cormorant Garamond',serif; margin-bottom:12px;">Kelola Foto Mempelai &amp; Galeri Scrapbook</h2>
+        <div class="fg" style="margin-bottom:14px; padding:10px; border:1px dashed var(--gold); border-radius:8px;">
+          <label for="f-portrait-mode">Tampilan Potret Mempelai (Hal 4 &amp; Hal 5)</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select id="f-portrait-mode" style="flex:1; min-width:220px;">
+              <option value="auto">Otomatis (Foto Asli jika ada, jika kosong pakai Kartun 3D)</option>
+              <option value="cartoon">Selalu Tampilkan Animasi Kartun 3D</option>
+              <option value="photo">Hanya Foto Asli / Monogram</option>
+            </select>
+            <button id="btn-save-portrait-mode" type="button" class="btn btn-outline">Simpan Mode Potret</button>
+          </div>
+        </div>
         <div class="grid-2">
           <div class="fg">
             <label>Slot Foto</label>

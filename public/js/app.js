@@ -217,7 +217,7 @@
       $('groom-arabic').textContent = cfg.groom.arabicName;
       $('groom-nick').textContent = '(' + cfg.groom.nickname + ')';
       $('groom-parents').textContent = cfg.groom.parents;
-      renderPortrait($('groom-portrait'), cfg.media && cfg.media.groomPhoto, 'S', cfg.groom.nickname);
+      renderPortrait($('groom-portrait'), cfg.media && cfg.media.groomPhoto, 'S', cfg.groom.nickname, '/assets/groom-cartoon.jpg');
     }
 
     /* Page 5: Bride */
@@ -226,7 +226,7 @@
       $('bride-arabic').textContent = cfg.bride.arabicName;
       $('bride-nick').textContent = '(' + cfg.bride.nickname + ')';
       $('bride-parents').textContent = cfg.bride.parents;
-      renderPortrait($('bride-portrait'), cfg.media && cfg.media.bridePhoto, 'K', cfg.bride.nickname);
+      renderPortrait($('bride-portrait'), cfg.media && cfg.media.bridePhoto, 'K', cfg.bride.nickname, '/assets/bride-cartoon.jpg');
     }
 
     /* Page 6: Resepsi */
@@ -314,14 +314,23 @@
     }
   }
 
-  function renderPortrait(container, src, initial, label) {
+  function renderPortrait(container, src, initial, label, cartoonSrc) {
     if (!container) return;
     container.innerHTML = '';
-    if (src) {
+    container.classList.remove('is-cartoon-animated');
+    var mode = (cfg.media && cfg.media.portraitMode) || 'auto';
+    var useCartoon = (mode === 'cartoon') || (mode === 'auto' && !src);
+    var finalSrc = useCartoon ? cartoonSrc : src;
+
+    if (finalSrc) {
       var img = document.createElement('img');
-      img.src = src;
-      img.alt = 'Foto ' + label;
+      img.src = finalSrc;
+      img.alt = (useCartoon ? 'Ilustrasi Kartun 3D ' : 'Foto ') + label;
       img.loading = 'lazy';
+      if (useCartoon) {
+        img.className = 'cartoon-avatar';
+        container.classList.add('is-cartoon-animated');
+      }
       container.appendChild(img);
     } else {
       var ph = document.createElement('div');
@@ -668,7 +677,7 @@
       .then(function (data) {
         if (data && data.config) {
           cfg = Object.assign({}, cfg, data.config);
-          if (data.media) cfg.media = data.media;
+          if (data.media) cfg.media = Object.assign({}, cfg.media || {}, data.media);
         }
       })
       .catch(function () {})

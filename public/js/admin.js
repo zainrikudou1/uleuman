@@ -210,6 +210,7 @@
     $('f-col-ivory').value = (cfg.theme && cfg.theme.ivory) || '#F8F4EA';
     $('f-col-gold').value = (cfg.theme && cfg.theme.gold) || '#C6A66B';
     $('f-col-charcoal').value = (cfg.theme && cfg.theme.charcoal) || '#38352F';
+    if ($('f-portrait-mode')) $('f-portrait-mode').value = (cfg.media && cfg.media.portraitMode) || 'auto';
 
     renderPageSettings();
   }
@@ -273,6 +274,8 @@
     cfg.theme.ivory = $('f-col-ivory').value;
     cfg.theme.gold = $('f-col-gold').value;
     cfg.theme.charcoal = $('f-col-charcoal').value;
+    cfg.media = cfg.media || {};
+    if ($('f-portrait-mode')) cfg.media.portraitMode = $('f-portrait-mode').value;
 
     cfg.pageVisibility = cfg.pageVisibility || { 1: true };
     cfg.pageVisibility[1] = true;
@@ -482,6 +485,12 @@
 
     $('btn-save-config').addEventListener('click', saveConfig);
     $('btn-save-theme').addEventListener('click', saveConfig);
+    if ($('btn-save-portrait-mode')) {
+      $('btn-save-portrait-mode').addEventListener('click', function () {
+        collectForm();
+        pushConfig('config-status', 'Mode potret mempelai disimpan.');
+      });
+    }
 
     $('btn-add-extra-account').addEventListener('click', function () {
       var method = $('ea-method').value.trim();

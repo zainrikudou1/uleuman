@@ -956,3 +956,30 @@ body::before {
     transform: none !important;
   }
 }
+
+/* Subtle 3D Cartoon Portrait Animation */
+@keyframes cartoonFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-4px) scale(1.018); }
+}
+
+@keyframes frameGlow {
+  0%, 100% { box-shadow: 0 8px 20px rgba(56, 53, 47, 0.14), 0 0 0 0 rgba(198, 166, 107, 0.25); }
+  50% { box-shadow: 0 12px 24px rgba(56, 53, 47, 0.18), 0 0 0 5px rgba(198, 166, 107, 0.12); }
+}
+
+.portrait-frame.is-cartoon-animated {
+  animation: frameGlow 4.2s ease-in-out infinite;
+}
+
+.portrait-frame.is-cartoon-animated img.cartoon-avatar {
+  animation: cartoonFloat 4.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-frame.is-cartoon-animated,
+  .portrait-frame.is-cartoon-animated img.cartoon-avatar {
+    animation: none !important;
+  }
+}
